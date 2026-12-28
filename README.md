@@ -1,24 +1,27 @@
-<!-- BEGIN:nextjs-agent-rules -->
-
-# This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
-
 # MedBook — Doctor Appointment Frontend
 
-Next.js frontend for the [DoctorAppointmentService_Backend](https://github.com/DevTechMike-Coder/DoctorAppointmentService_Backend) Spring Boot API.
+Next.js frontend for the [DoctorAppointmentService_Backend](https://github.com/0xfirewalldev/DoctorAppointmentService_Backend) Spring Boot API.
+
+**Live site:** [doctor-appointment-service-frontend.vercel.app](https://doctor-appointment-service-frontend.vercel.app)
+
+![MedBook landing page](public/screenshots/home.webp)
+
+*The landing page of the live site.*
+
+## What it does
+
+- Patient sign-up and sign-in, plus doctor accounts
+- Browse and search doctors by specialty
+- Book an open time slot and see your appointments
+- Doctor side: manage availability slots, appointments and profile
 
 ## Getting started
 
 1. Start the backend (Spring Boot, default port `8080`).
-2. Copy the env file and adjust if needed:
+2. Create a `.env.local` file. Set `BACKEND_URL` if the backend is not on `http://localhost:8080`:
 
    ```bash
-   cp .env.example .env.local
+   BACKEND_URL=http://localhost:8080
    ```
 
 3. Install and run:
@@ -32,11 +35,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## How the API is reached
 
-The browser calls same-origin `/api/v1/*`; `next.config.ts` rewrites those
-requests server-side to `BACKEND_URL` (default `http://localhost:8080`).
-This avoids CORS entirely. To call the backend directly from the browser
-instead, set `NEXT_PUBLIC_API_BASE_URL` (the backend must then allow your
-origin in its CORS config).
+The browser calls same-origin `/api/v1/*`, and `next.config.ts` rewrites those requests to `BACKEND_URL` on the server. This avoids CORS issues. To call the backend directly from the browser, set `NEXT_PUBLIC_API_BASE_URL` (the backend must then allow your origin in its CORS config).
 
 ## Structure
 
@@ -46,4 +45,8 @@ origin in its CORS config).
 - `hooks/` — data-fetching hooks per resource
 - `lib/` — API client, auth/token helpers, shared types, date helpers
 - `components/` — shared UI (header/nav, toasts)
-- `proxy.ts` — route protection + role-based redirects (Next.js proxy convention)
+- `proxy.ts` — route protection and role-based redirects
+
+## License
+
+MIT — see [LICENSE](./LICENSE).
